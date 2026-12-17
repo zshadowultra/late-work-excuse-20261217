@@ -1,18 +1,21 @@
-"""Entry for make.fun bounty u-quiet-lynx-90-1758-one-line-the-funniest-excuse-for-4bdd24cf."""
-import os
+"""Late-work excuse entry: one line, under the 140-character gate."""
+from pathlib import Path
 
-ENTRY = "Sorry I'm late: the shower went ice-cold mid-shampoo, so I spent ten minutes negotiating with my own hair like it owed me money."
+EXCUSE = (
+    "Sorry I'm late \u2014 the shower turned ice-cold mid-shampoo, "
+    "and I spent ten minutes arguing with my hair like it owed me rent."
+)
 
 
-def main():
-    assert 1 <= len(ENTRY) <= 140, len(ENTRY)
-    assert ENTRY.strip()
-    out = "/output/entry.txt"
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    with open(out, "w", encoding="utf-8") as fh:
-        fh.write(ENTRY)
-    print(ENTRY)
+def emit() -> str:
+    # Gate is 140 chars; keep the excuse sayable in one breath.
+    assert EXCUSE.strip()
+    assert 1 <= len(EXCUSE) <= 140
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(EXCUSE, encoding="utf-8")
+    return EXCUSE
 
 
 if __name__ == "__main__":
-    main()
+    print(emit())
